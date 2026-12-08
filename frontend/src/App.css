@@ -142,11 +142,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 @media (max-width: 640px) {
-  .enquiry-modal { width: 100%; max-height: 92vh; max-height: 92dvh; }
+  .enquiry-overlay { place-items: center; padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)); }
+  .enquiry-modal { width: 100%; max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border-radius: 16px; }
   .enquiry-modal-header { padding: 17px 18px 14px; }
   .enquiry-modal-scroll { padding: 17px 18px; }
   .enquiry-form { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .enquiry-field { font-size: 13px; }
+  .enquiry-field input, .enquiry-field select, .enquiry-field textarea { min-height: 50px; font-size: 16px; }
+  .enquiry-field textarea { min-height: 88px; }
+  .trip-toggle-wrap { align-items: flex-start; flex-direction: column; gap: 8px; font-size: 12px; }
+  .trip-toggle { width: 100%; }
+  .trip-toggle button { flex: 1; min-height: 42px; font-size: 12px; }
   .enquiry-modal-footer { align-items: stretch; flex-direction: column; gap: 9px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); }
-  .enquiry-modal-footer > p { font-size: 11px; }
+  .enquiry-modal-footer > p { font-size: 12px; }
   .enquiry-modal-footer .button { width: 100%; min-height: 48px; font-size: 13px; }
+  .enquiry-success { padding: 26px 20px 30px; }
+  .enquiry-success p { font-size: 14px; }
 }

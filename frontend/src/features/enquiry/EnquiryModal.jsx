@@ -36,7 +36,7 @@ export function EnquiryModal({ initialTrip, onClose }) {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
     }
     document.body.style.overflow = 'hidden'
-    dialog?.querySelector('input, button')?.focus()
+    dialog?.querySelector('#trip-enquiry-form select, #trip-enquiry-form input')?.focus()
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
