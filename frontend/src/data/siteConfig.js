@@ -36,8 +36,6 @@ export const siteConfig = {
   nav: [
     { label: 'Cars', href: '#cars' },
   ],
-  showReviews: false,
-  reviews: [],
 }
 
 export const destinations = [
