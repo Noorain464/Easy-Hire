@@ -92,7 +92,7 @@ function App() {
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-    <Header onEnquire={openEnquiry} />
+    <Header onEnquire={openEnquiry} onFeedback={openFeedbackForm} />
     <main>
       <Hero onEnquire={openEnquiry} />
       <HowItWorks />
