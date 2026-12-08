@@ -5,7 +5,6 @@ import { Footer } from './components/Footer'
 import { MobileActionBar } from './components/MobileActionBar'
 import { EnquiryModal } from './features/enquiry/EnquiryModal'
 import { Hero } from './sections/Hero'
-import { Services } from './sections/Services'
 import { Fleet } from './sections/Fleet'
 import { HowItWorks } from './sections/HowItWorks'
 import { Reviews } from './sections/Reviews'
@@ -65,9 +64,8 @@ function App() {
     <Header onEnquire={openEnquiry} />
     <main>
       <Hero onEnquire={openEnquiry} />
-      <Services onEnquire={openEnquiry} />
-      <Fleet onEnquire={openEnquiry} />
       <HowItWorks />
+      <Fleet onEnquire={openEnquiry} />
       <Reviews />
     </main>
     <Footer onEnquire={openEnquiry} />

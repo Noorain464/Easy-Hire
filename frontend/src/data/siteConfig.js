@@ -18,11 +18,6 @@ export const siteConfig = {
     quickRoutePrompt: 'Where are you headed?',
     contactCardEyebrow: 'LOCAL TEAM, DIRECT CONTACT',
     contactCardTitle: 'Talk to us',
-    servicesEyebrow: 'HOW CAN WE HELP?',
-    servicesTitle: 'A straightforward start to your next trip.',
-    servicesDescription: 'Choose a service to start an enquiry. We’ll confirm the details with you.',
-    customTripPrompt: 'Have another destination in mind?',
-    customTripAction: 'Tell us where you’d like to go',
     fleetEyebrow: 'DRIVER-INCLUDED CARS',
     fleetTitle: 'A comfortable ride for your group.',
     fleetDescription: 'Choose a vehicle to include it in your trip enquiry.',
@@ -40,8 +35,6 @@ export const siteConfig = {
     facebook: '',
   },
   nav: [
-    { label: 'Services', href: '#services' },
-    { label: 'Routes', href: '#routes' },
     { label: 'Cars', href: '#cars' },
   ],
   showReviews: false,
@@ -65,22 +58,17 @@ export const cars = [
   { name: 'Maruti Swift Dzire', passengers: 4,ac: '[CONFIRM WITH OWNER]', driverIncluded: true, bestFor: 'Airport and city trips for a small group.' },
 ]
 
-export const services = [
-  { id: 'airport', title: 'Airport transfers', description: 'Plan a driver-included ride between Mysore and Bengaluru (Kempegowda) International Airport.', icon: 'plane', trip: { type: 'airport-drop', pickup: 'Mysore', drop: 'Bengaluru International Airport' }, action: 'Enquire about the trip' },
-  { id: 'outstation', title: 'Outstation trips', description: 'Travel from Mysore to Ooty, Wayanad, Coorg, Bandipur and other destinations.', icon: 'route', trip: { type: 'outstation', pickup: 'Mysore', drop: '' }, action: 'Enquire about the trip' },
-]
-
 export const quickRoutes = [
-  { label: 'Mysore → Bengaluru Airport', trip: { type: 'airport-drop', pickup: 'Mysore', drop: 'Bengaluru International Airport' } },
-  { label: 'Airport → Mysore', trip: { type: 'airport-pickup', pickup: 'Bengaluru International Airport', drop: 'Mysore' } },
-  { label: 'Ooty', trip: { type: 'outstation', pickup: 'Mysore', drop: 'Ooty' } },
-  { label: 'Wayanad', trip: { type: 'outstation', pickup: 'Mysore', drop: 'Wayanad (Kalpetta)' } },
+  { label: 'Mysore to Bengaluru Airport' },
+  { label: 'Bengaluru Airport to Mysore' },
+  { label: 'Ooty' },
+  { label: 'Wayanad' },
 ]
 
 export const howItWorks = [
-  { title: 'Tell us your trip', description: 'Share your route, travel date, timing and any preferences.' },
-  { title: 'We confirm the car and rate', description: 'The Easy Hire team will follow up to confirm your trip details.' },
-  { title: 'Your driver arrives on time', description: 'Your driver-included ride is arranged for the confirmed pickup.' },
+  { title: 'Call or message us', description: 'Use the enquiry form, call, or WhatsApp Easy Hire.' },
+  { title: 'Tell us about your trip', description: 'Share where you are going and when you need a car.' },
+  { title: 'We confirm your ride', description: 'Our team will contact you with the trip details.' },
 ]
 
 export const tripTypes = [
