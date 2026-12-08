@@ -21,7 +21,6 @@ export const siteConfig = {
     fleetEyebrow: 'DRIVER-INCLUDED CARS',
     fleetTitle: 'A comfortable ride for your group.',
     fleetDescription: 'Choose a vehicle to include it in your trip enquiry.',
-    fleetDisclaimer: 'Passenger and luggage capacities are approximate. Confirm vehicle details when you enquire.',
     howEyebrow: 'SIMPLE FROM THE START',
     howTitle: 'Three steps to your ride.',
     ctaEyebrow: 'YOUR NEXT TRIP STARTS HERE',
