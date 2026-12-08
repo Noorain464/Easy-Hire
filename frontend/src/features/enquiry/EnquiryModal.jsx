@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, MessageCircle, X } from 'lucide-react'
-import { cars, destinations, siteConfig, tripTypes, whatsappUrl } from '../../data/siteConfig'
+import { destinations, siteConfig, tripTypes, whatsappUrl } from '../../data/siteConfig'
 
 const tripInitial = (trip = {}) => ({
   type: trip.type || 'other',
@@ -17,6 +17,8 @@ export function EnquiryModal({ initialTrip, onClose }) {
   const [error, setError] = useState('')
   const [whatsappLink, setWhatsappLink] = useState('')
   const [customerName, setCustomerName] = useState('')
+  const [travelDate, setTravelDate] = useState('')
+  const [returnDate, setReturnDate] = useState('')
   const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
   useEffect(() => {
@@ -90,12 +92,8 @@ export function EnquiryModal({ initialTrip, onClose }) {
       setError('Add both a pickup and destination to continue.')
       return
     }
-    const email = String(form.get('email') || '').trim()
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('Check the email address or leave it blank.'); return }
     const passengers = String(form.get('passengers') || '')
-    const luggage = String(form.get('luggage') || '')
     if (passengers && (!Number.isInteger(Number(passengers)) || Number(passengers) < 1)) { setError('Enter at least one passenger, or leave the field blank.'); return }
-    if (luggage && (!Number.isInteger(Number(luggage)) || Number(luggage) < 0)) { setError('Enter a valid number of bags, or leave the field blank.'); return }
     const dateTime = (date, time) => new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(`${date}T${time}`))
     const typeLabel = tripTypes.find(item => item.id === trip.type)?.label || 'Trip'
     const lines = [
@@ -107,12 +105,9 @@ export function EnquiryModal({ initialTrip, onClose }) {
       trip.type === 'outstation' && roundTrip ? `Return: ${dateTime(endDate, endTime)}` : null,
       trip.type === 'airport-pickup' && form.get('flightNumber') ? `Flight number: ${form.get('flightNumber')}` : null,
       form.get('passengers') ? `Passengers: ${form.get('passengers')}` : null,
-      form.get('luggage') ? `Luggage: ${form.get('luggage')} bag(s)` : null,
-      form.get('car') ? `Preferred car: ${form.get('car')}` : 'Preferred car: Open to suggestions',
       '',
       `Name: ${name}`,
       `Phone: ${phone}`,
-      email ? `Email: ${email}` : null,
       form.get('notes') ? `Notes: ${form.get('notes')}` : null,
     ].filter(Boolean)
     const link = whatsappUrl(lines.join('\n'))
@@ -127,11 +122,10 @@ export function EnquiryModal({ initialTrip, onClose }) {
       <header className="enquiry-modal-header"><div><span className="eyebrow">EASY HIRE · MYSORE</span><h2 id="enquiry-title">{whatsappLink ? 'Your enquiry is ready' : 'Enquire about the trip'}</h2></div><button className="enquiry-close" type="button" onClick={onClose} aria-label="Close enquiry form"><X size={20}/></button></header>
       {!whatsappLink ? <>
         <div className="enquiry-modal-scroll"><form id="trip-enquiry-form" className="enquiry-form" noValidate onSubmit={submitEnquiry}>
-          <fieldset className="trip-type-fieldset"><legend>What kind of trip?</legend><div className="trip-type-options">{tripTypes.map(type => <button key={type.id} type="button" className={trip.type === type.id ? 'selected' : ''} aria-pressed={trip.type === type.id} onClick={() => chooseTripType(type.id)}><span>{type.label}</span><small>{type.route}</small></button>)}</div></fieldset>
+          <label className="enquiry-field">What kind of trip?<select name="tripType" value={trip.type} onChange={event => chooseTripType(event.target.value)}>{tripTypes.map(type => <option key={type.id} value={type.id}>{type.label} · {type.route}</option>)}</select></label>
           {isOutstation && <div className="trip-toggle-wrap"><span>Trip duration</span><div className="trip-toggle"><button type="button" className={!roundTrip ? 'selected' : ''} aria-pressed={!roundTrip} onClick={() => setRoundTrip(false)}>One-way</button><button type="button" className={roundTrip ? 'selected' : ''} aria-pressed={roundTrip} onClick={() => setRoundTrip(true)}>Round trip</button></div></div>}
           <label className="enquiry-field">Your name<input name="name" autoComplete="name" required value={customerName} onChange={event => setCustomerName(event.target.value)} placeholder="Full name" /></label>
-          <label className="enquiry-field">Phone number<input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required maxLength="10" placeholder="10-digit mobile number" /></label>
-          <label className="enquiry-field">Email <span className="optional-label">Optional</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" /></label>
+          <label className="enquiry-field">Mobile number (10 digits)<input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" required maxLength="10" placeholder="Your 10-digit mobile number" /></label>
           {trip.type === 'outstation' ? <>
             <label className="enquiry-field">Pickup location<input name="pickup" required value={trip.pickup} onChange={event => updateTrip('pickup', event.target.value)} placeholder="Pickup city or address" /></label>
             <label className="enquiry-field">Destination<select name="destination" required value={trip.drop} onChange={event => updateTrip('drop', event.target.value)}><option value="">Choose a destination</option>{destinations.filter(destination => destination.type === 'outstation').map(destination => <option key={destination.name} value={destination.name}>{destination.name}</option>)}<option value="Other">Other</option></select></label>
@@ -140,13 +134,11 @@ export function EnquiryModal({ initialTrip, onClose }) {
             <label className="enquiry-field">Pickup location<input name="pickup" required value={trip.pickup} onChange={event => updateTrip('pickup', event.target.value)} placeholder="Pickup location" /></label>
             <label className="enquiry-field">Drop location<input name="drop" required value={trip.drop} onChange={event => updateTrip('drop', event.target.value)} placeholder="Destination" /></label>
           </>}
-          <label className="enquiry-field">Travel date<input name="travelDate" type="date" required /></label>
+          <label className="enquiry-field">Travel date<input name="travelDate" type="date" min={today} required value={travelDate} onChange={event => setTravelDate(event.target.value)} /></label>
           <label className="enquiry-field">Travel time<input name="travelTime" type="time" required /></label>
-          {isOutstation && roundTrip && <><label className="enquiry-field">Return date<input name="returnDate" type="date" required /></label><label className="enquiry-field">Return time<input name="returnTime" type="time" required /></label></>}
+          {isOutstation && roundTrip && <><label className="enquiry-field">Return date<input name="returnDate" type="date" min={travelDate || today} required value={returnDate} onChange={event => setReturnDate(event.target.value)} /></label><label className="enquiry-field">Return time<input name="returnTime" type="time" required /></label></>}
           {trip.type === 'airport-pickup' && <label className="enquiry-field">Flight number <span className="optional-label">Optional</span><input name="flightNumber" placeholder="e.g. AI 123" /></label>}
           <label className="enquiry-field">Passengers <span className="optional-label">Optional</span><input name="passengers" type="number" min="1" max="99" inputMode="numeric" placeholder="Number of passengers" /></label>
-          <label className="enquiry-field">Luggage <span className="optional-label">Optional</span><input name="luggage" type="number" min="0" max="99" inputMode="numeric" placeholder="Number of bags" /></label>
-          <label className="enquiry-field enquiry-wide">Preferred car <span className="optional-label">Optional</span><select name="car" defaultValue={initialTrip?.car || ''}><option value="">Open to suggestions</option>{cars.map(car => <option key={car.name}>{car.name}</option>)}</select></label>
           <label className="enquiry-field enquiry-wide">Notes <span className="optional-label">Optional</span><textarea name="notes" rows="3" placeholder="Anything else we should know?" /></label>
           {error && <p className="enquiry-error enquiry-wide" role="alert">{error}</p>}
         </form></div>
